@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#141826">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+    <!-- 平台检测：早于一切渲染执行 -->
+    <script>
+        (function () {
+            var u = navigator.userAgent || '';
+            var h = document.documentElement;
+            if (/Android/i.test(u)) h.classList.add('is-android');
+            if (/iPhone|iPad|iPod/i.test(u) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+                h.classList.add('is-ios');
+        })();
+    </script>
+
+    <title>小手机 MiniPhone</title>
+
+    <!-- 开机遮罩：fixed 绝对压住一切，防止布局计算完成前闪烁 -->
+    <style id="bootBlockStyle">
+        #bootPlaceholder {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: var(--app-height, 100vh) !important;
+            min-height: var(--app-height, 100vh) !important;
+            z-index: 2147483647 !important;
+            background: #0d1117 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            pointer-events: all !important;
+        }
+
+        #bootPlaceholder .boot-logo {
+            font-size: 13px;
+            letter-spacing: 0.25em;
+            color: rgba(255, 255, 255, 0.25);
+            font-family: sans-serif;
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/homescreen.css">
+    <link rel="stylesheet" href="css/anniversary.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/chat.emoji.css">
+</head>
+
+<body>
+
+    <!-- 开机遮挡层：独立于 phone-frame，fixed 覆盖 -->
+    <div id="bootPlaceholder">
+        <span class="boot-logo">MINIPHONE</span>
+    </div>
+
+    <!-- ═══════════ 手机外壳 ═══════════ -->
+    <div class="phone-frame" id="phoneFrame">
+
+        <!-- 壁纸层 -->
+        <div class="wallpaper" id="wallpaper"></div>
+
+        <!-- ══ 状态栏 ══ -->
+        <div class="status-bar" id="statusBar">
+            <div class="status-left">
+                <span class="status-time" id="statusTime">12:00</span>
+            </div>
+            <div class="status-center">
+                <span class="status-model">MINIPHONE</span>
+            </div>
+            <div class="status-right">
+                <!-- 信号图标 -->
+                <svg class="status-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round">
+                    <path d="M1 6l4 4 4-4" opacity="0.4" />
+                    <path d="M1 1l9 9" />
+                    <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+                </svg>
+                <!-- 电池图标 -->
+                <svg class="status-icon" viewBox="0 0 24 24" width="18" height="13" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round">
+                    <rect x="1" y="6" width="18" height="12" rx="2" ry="2" />
+                    <line x1="23" y1="13" x2="23" y2="11" />
+                    <rect x="3" y="8" width="12" height="8" rx="1" fill="currentColor" stroke="none" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- ══ 页面视口（横向滑动多页） ══ -->
+        <div class="pages-viewport" id="pagesViewport">
+            <div class="pages-track" id="pagesTrack">
+
+                <!-- ══════ 第 1 页：主屏幕 ══════ -->
+                <div class="page page-1" id="page1">
+                    <!-- 网格由 JS 动态计算并注入小组件 + 图标 -->
+                    <div class="home-grid" id="homeGrid">
+
+                        <!-- ★ 区域 A：顶部 2×2 大 Widget（小组件先占位） -->
+                        <div class="home-widget widget-profile-card" id="widgetProfileCard" data-grid-x="0"
+                            data-grid-y="0" data-grid-w="4" data-grid-h="3">
+                            <div class="pc-tag pc-tag-tl" id="pcTagTL">
+                                <span class="pc-tag-label" contenteditable="true" data-placeholder="标签文字">Keep♡ʊ♡</span>
+                            </div>
+                            <div class="pc-tag pc-tag-tr" id="pcTagTR">
+                                <span class="pc-tag-label" contenteditable="true"
+                                    data-placeholder="标签文字">blooms•°</span>
+                            </div>
+                            <div class="pc-avatar-wrap">
+                                <div class="pc-avatar" id="pcAvatar" title="点击换头像">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="8" r="4" />
+                                        <path d="M20 21a8 8 0 1 0-16 0" />
+                                    </svg>
+                                </div>
+                                <div class="pc-music-note">♪✧♡•*¨*•.¸¸♪</div>
+                            </div>
+                            <div class="pc-tag pc-tag-bl" id="pcTagBL">
+                                <span class="pc-tag-label" contenteditable="true"
+                                    data-placeholder="标签文字">Twilightσ</span>
+                            </div>
+                            <div class="pc-tag pc-tag-br" id="pcTagBR">
+                                <span class="pc-tag-label" contenteditable="true"
+                                    data-placeholder="标签文字">blingσ3°</span>
+                            </div>
+                        </div>
+                        <!-- 头像上传用隐藏input（专供profile card） -->
+                        <input type="file" id="pcAvatarInput" accept="image/*" style="display:none">
+
+                        <!-- ★ 区域 B：倒计时 Widget（1×2，right col） -->
+                        <div class="home-widget widget-countdown" id="widgetCountdown" data-grid-x="2" data-grid-y="3"
+                            data-grid-w="2" data-grid-h="2" title="点击设置纪念日">
+                            <div class="cd-label" id="cdLabel">已在一起</div>
+                            <div class="cd-days-row">
+                                <span class="cd-num" id="cdDays">0</span>
+                                <span class="cd-unit" id="cdUnit">天</span>
+                            </div>
+                            <div class="cd-sub" id="cdTitle">恋爱纪念日</div>
+                            <div class="cd-deco" id="cdDeco">♡</div>
+                            <!-- 纪念日设置内页覆盖层（由JS控制） -->
+                            <div class="cd-settings-hint">点击设置</div>
+                        </div>
+                        <!-- 纪念日内置设置页（悬浮于phone-frame内） -->
+                        <div id="anniversaryPanel" class="ann-panel" style="display:none"></div>
+
+                        <!-- ★ 区域 C：2×2 应用图标组（left col） -->
+                        <div class="apps-grid-2x2" id="appsGrid1" data-grid-x="0" data-grid-y="3" data-grid-w="2"
+                            data-grid-h="2">
+                            <div class="app-cell" data-app-id="mood">
+                                <div class="app-icon glass-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                    </svg>
+                                </div>
+                                <div class="app-name">心绪回响</div>
+                            </div>
+                            <div class="app-cell" data-app-id="theater">
+                                <div class="app-icon glass-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <polygon points="23 7 16 12 23 17 23 7" />
+                                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                                    </svg>
+                                </div>
+                                <div class="app-name">线下剧场</div>
+                            </div>
+                            <div class="app-cell" data-app-id="music">
+                                <div class="app-icon glass-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M9 18V5l12-2v13" />
+                                        <circle cx="6" cy="18" r="3" />
+                                        <circle cx="18" cy="16" r="3" />
+                                    </svg>
+                                </div>
+                                <div class="app-name">音乐</div>
+                            </div>
+                            <div class="app-cell" data-app-id="settings">
+                                <div class="app-icon glass-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="3" />
+                                        <path
+                                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                                    </svg>
+                                </div>
+                                <div class="app-name">设置</div>
+                            </div>
+                        </div>
+
+                    </div><!-- /home-grid -->
+                </div><!-- /page-1 -->
+
+            </div><!-- /pages-track -->
+        </div><!-- /pages-viewport -->
+
+        <!-- 页面指示点 -->
+        <div class="page-dots" id="pageDots">
+            <div class="dot active" data-page="0"></div>
+            <div class="dot" data-page="1"></div>
+        </div>
+
+        <!-- ══ Dock 栏 ══ -->
+        <div class="dock-bar" id="dockBar">
+            <div class="app-cell dock-cell" data-app-id="chat">
+                <div class="app-icon glass-icon dock-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                </div>
+                <div class="app-name">chat</div>
+            </div>
+            <div class="app-cell dock-cell" data-app-id="novel">
+                <div class="app-icon glass-icon dock-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        <circle cx="14" cy="10" r="2" />
+                        <path d="M10 10h1" />
+                    </svg>
+                </div>
+                <div class="app-name">柿子小说</div>
+            </div>
+            <div class="app-cell dock-cell" data-app-id="worldbook">
+                <div class="app-icon glass-icon dock-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                </div>
+                <div class="app-name">世界书</div>
+            </div>
+            <div class="app-cell dock-cell pwa-install-cell" id="pwaInstallBtn" hidden>
+                <div class="app-icon glass-icon dock-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                </div>
+                <div class="app-name">安装</div>
+            </div>
+        </div>
+
+        <!-- 底部 Home 指示条 -->
+        <div class="home-indicator"></div>
+
+        <!-- Toast 提示 -->
+        <div class="toast" id="toast"></div>
+
+        <!-- ══ 设置面板（由 settings.js 控制） ══ -->
+        <div id="settingsPanel" style="display:none;"></div>
+
+    </div><!-- /phone-frame -->
+
+    <!-- 文件输入（隐藏，供头像/图片上传使用） -->
+    <input type="file" id="fileInput" accept="image/*" style="display:none">
+
+    <script src="js/homescreen.js"></script>
+    <script src="js/anniversary.js"></script>
+    <script src="pwa.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/api.settings.js"></script>
+    <script src="js/voice.settings.js"></script>
+    <script src="js/wallpaper.settings.js"></script>
+    <script src="js/appicon.settings.js"></script>
+    <script src="js/font.settings.js"></script>
+    <script src="js/ringtone.settings.js"></script>
+    <script src="js/data.settings.js"></script>
+    <script src="js/chat.emoji.js"></script>
+    <script src="./js/chat.me.js"></script>
+    <script src="./js/chat.characters.js"></script>
+    <script src="./js/chat.conv.js"></script>
+    <script src="./js/chat.js"></script>
+
+    <script>
+        // ── profile card 头像换图（IndexedDB 存 Blob，无大小限制） ──
+        (function () {
+            var btn = document.getElementById('pcAvatar');
+            var inp = document.getElementById('pcAvatarInput');
+            if (!btn || !inp) return;
+
+            /* ── IndexedDB 头像存储层 ── */
+            var AV_DB = 'avatarDB';
+            var AV_VER = 1;
+            var AV_STORE = 'avatarStore';
+            var _avDB = null;
+            var _avURL = null;   // 当前 ObjectURL，防内存泄漏
+
+            function openAvDB() {
+                return new Promise(function (resolve, reject) {
+                    if (_avDB) { resolve(_avDB); return; }
+                    var req = indexedDB.open(AV_DB, AV_VER);
+                    req.onupgradeneeded = function (e) {
+                        e.target.result.createObjectStore(AV_STORE);
+                    };
+                    req.onsuccess = function (e) { _avDB = e.target.result; resolve(_avDB); };
+                    req.onerror = function (e) { reject(e.target.error); };
+                });
+            }
+
+            function saveAvatarBlob(blob) {
+                return openAvDB().then(function (db) {
+                    return new Promise(function (resolve, reject) {
+                        var tx = db.transaction(AV_STORE, 'readwrite');
+                        var req = tx.objectStore(AV_STORE).put(blob, 'avatar');
+                        req.onsuccess = function () { resolve(); };
+                        req.onerror = function (e) { reject(e.target.error); };
+                    });
+                });
+            }
+
+            function loadAvatarBlob() {
+                return openAvDB().then(function (db) {
+                    return new Promise(function (resolve, reject) {
+                        var tx = db.transaction(AV_STORE, 'readonly');
+                        var req = tx.objectStore(AV_STORE).get('avatar');
+                        req.onsuccess = function (e) { resolve(e.target.result || null); };
+                        req.onerror = function (e) { reject(e.target.error); };
+                    });
+                });
+            }
+
+            function applyAvatar(blob) {
+                if (_avURL) { URL.revokeObjectURL(_avURL); _avURL = null; }
+                _avURL = URL.createObjectURL(blob);
+                btn.innerHTML = '<img src="' + _avURL + '" alt="avatar" '
+                    + 'style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">';
+            }
+
+            /* 页面加载：从 IndexedDB 恢复头像 */
+            loadAvatarBlob().then(function (blob) {
+                if (blob) applyAvatar(blob);
+            }).catch(function () { });
+
+            /* 点击头像 → 选文件 */
+            btn.addEventListener('click', function () { inp.click(); });
+
+            /* 选文件后：显示 + 存 IndexedDB */
+            inp.addEventListener('change', function (e) {
+                var f = e.target.files[0];
+                if (!f) return;
+                applyAvatar(f);
+                saveAvatarBlob(f).catch(function (err) {
+                    alert('头像保存失败：' + (err && err.message ? err.message : err));
+                });
+                inp.value = '';
+            });
+
+            /* ── 标签文字：删空后保持可编辑，显示 placeholder ── */
+            document.querySelectorAll('.pc-tag-label[contenteditable]').forEach(function (el) {
+                function checkEmpty() {
+                    if (el.textContent.trim() === '') {
+                        el.classList.add('is-empty');
+                    } else {
+                        el.classList.remove('is-empty');
+                    }
+                }
+                el.addEventListener('input', function () {
+                    checkEmpty();
+                    localStorage.setItem('pc_label_' + el.closest('[id]').id, el.textContent);
+                });
+                el.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
+                });
+                /* 恢复标签文字 */
+                var pid = el.closest('[id]') ? el.closest('[id]').id : '';
+                if (pid) {
+                    var sv = localStorage.getItem('pc_label_' + pid);
+                    if (sv !== null) el.textContent = sv;
+                }
+                checkEmpty();
+            });
+        })();
+    </script>
+
+    <script>
+        /* ══════════════════════════════════════════════════
+           ★ 桌面 Widget 持久化
+           覆盖范围：便签内容 / 播放器标题+歌手+封面
+           封面图用 IndexedDB（playerCoverDB），不写 localStorage
+           ══════════════════════════════════════════════════ */
+        (function () {
+
+            /* ── 1. 便签内容持久化 ── */
+            var noteEl = document.getElementById('noteContent');
+            if (noteEl) {
+                /* 恢复 */
+                var savedNote = localStorage.getItem('widget_note');
+                if (savedNote !== null) noteEl.textContent = savedNote;
+
+                /* 实时保存 */
+                noteEl.addEventListener('input', function () {
+                    localStorage.setItem('widget_note', noteEl.textContent);
+                });
+                /* 防止回车插入 <br> */
+                noteEl.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); noteEl.blur(); }
+                });
+            }
+
+            /* ── 2. 播放器标题 / 歌手持久化 ── */
+            [
+                { id: 'playerTitle', key: 'widget_pt' },
+                { id: 'playerArtist', key: 'widget_pa' },
+            ].forEach(function (item) {
+                var el = document.getElementById(item.id);
+                if (!el) return;
+                var sv = localStorage.getItem(item.key);
+                if (sv !== null) el.textContent = sv;
+                el.addEventListener('input', function () {
+                    localStorage.setItem(item.key, el.textContent);
+                });
+                el.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
+                });
+            });
+
+            /* ── 3. 播放器封面图持久化（IndexedDB，不限大小，不降质） ── */
+            var PC_DB = 'playerCoverDB';
+            var PC_VER = 1;
+            var PC_STORE = 'coverStore';
+            var _pcDB = null;
+            var _pcURL = null;
+
+            function openPcDB() {
+                return new Promise(function (resolve, reject) {
+                    if (_pcDB) { resolve(_pcDB); return; }
+                    var req = indexedDB.open(PC_DB, PC_VER);
+                    req.onupgradeneeded = function (e) {
+                        e.target.result.createObjectStore(PC_STORE);
+                    };
+                    req.onsuccess = function (e) { _pcDB = e.target.result; resolve(_pcDB); };
+                    req.onerror = function (e) { reject(e.target.error); };
+                });
+            }
+
+            function saveCoverBlob(blob) {
+                return openPcDB().then(function (db) {
+                    return new Promise(function (resolve, reject) {
+                        var tx = db.transaction(PC_STORE, 'readwrite');
+                        var req = tx.objectStore(PC_STORE).put(blob, 'cover');
+                        req.onsuccess = function () { resolve(); };
+                        req.onerror = function (e) { reject(e.target.error); };
+                    });
+                });
+            }
+
+            function loadCoverBlob() {
+                return openPcDB().then(function (db) {
+                    return new Promise(function (resolve, reject) {
+                        var tx = db.transaction(PC_STORE, 'readonly');
+                        var req = tx.objectStore(PC_STORE).get('cover');
+                        req.onsuccess = function (e) { resolve(e.target.result || null); };
+                        req.onerror = function (e) { reject(e.target.error); };
+                    });
+                });
+            }
+
+            function applyPlayerCover(blobOrURL) {
+                var coverEl = document.getElementById('playerCover');
+                if (!coverEl) return;
+                if (_pcURL) { URL.revokeObjectURL(_pcURL); _pcURL = null; }
+                var url = (typeof blobOrURL === 'string')
+                    ? blobOrURL
+                    : (_pcURL = URL.createObjectURL(blobOrURL));
+                coverEl.innerHTML = '<img src="' + url
+                    + '" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">';
+            }
+
+            /* 页面加载时恢复封面 */
+            loadCoverBlob().then(function (blob) {
+                if (blob) applyPlayerCover(blob);
+            }).catch(function () { });
+
+            /* 点击封面区域弹出文件选择器 */
+            var coverEl = document.getElementById('playerCover');
+            var coverInput = document.createElement('input');
+            coverInput.type = 'file';
+            coverInput.accept = 'image/*';
+            coverInput.style.display = 'none';
+            document.body.appendChild(coverInput);
+
+            if (coverEl) {
+                coverEl.style.cursor = 'pointer';
+                coverEl.title = '点击更换封面';
+                coverEl.addEventListener('click', function () { coverInput.click(); });
+            }
+
+            coverInput.addEventListener('change', function (e) {
+                var file = e.target.files[0];
+                if (!file) return;
+                applyPlayerCover(file);
+                saveCoverBlob(file).catch(function (err) {
+                    alert('封面保存失败：' + (err && err.message ? err.message : err));
+                });
+                coverInput.value = '';
+            });
+
+        })();
+    </script>
+
+</body>
+
+</html>

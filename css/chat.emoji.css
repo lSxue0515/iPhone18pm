@@ -1,0 +1,696 @@
+/* ══════════════════════════════════════════════
+   chat.emoji.css
+   表情包管理页 + 对话页选择器
+   风格与主体 ins floating-card 一致
+   ══════════════════════════════════════════════ */
+
+/* ── 管理页根容器 ── */
+.emoji-mgr-root {
+    position: absolute;
+    /* ★ 改为绝对定位直接铺满 ★ */
+    inset: 0;
+    /* ★ 四边贴合父级 me-overlay ★ */
+    display: flex;
+    flex-direction: column;
+    background: var(--ch-bg);
+    overflow: hidden;
+}
+
+/* ── 操作按钮栏（三个功能按钮横排） ── */
+.emoji-mgr-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px 14px 0;
+    flex-shrink: 0;
+}
+
+.emoji-action-btn {
+    background: var(--ch-card);
+    border: 1.5px solid var(--ch-border);
+    border-radius: var(--ch-radius-sm);
+    box-shadow: var(--ch-shadow);
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: transform .14s, box-shadow .14s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.emoji-action-btn:active {
+    transform: scale(.95);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.emoji-action-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--ch-text2);
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.emoji-action-en {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ch-sub);
+}
+
+.emoji-action-zh {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ch-text2);
+    letter-spacing: .01em;
+}
+
+/* ── 主体滚动区 ── */
+.emoji-mgr-body {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 14px 40px;
+}
+
+/* ── 分组标题行 ── */
+.emoji-group-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.emoji-add-group-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--ch-card);
+    border: 1.5px solid var(--ch-border);
+    border-radius: 20px;
+    padding: 6px 12px 6px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ch-text2);
+    cursor: pointer;
+    box-shadow: var(--ch-shadow);
+    transition: background .13s, transform .12s;
+    letter-spacing: .02em;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.emoji-add-group-btn:active {
+    background: #e8e8ed;
+    transform: scale(.95);
+}
+
+.emoji-add-group-btn svg {
+    width: 13px;
+    height: 13px;
+    stroke: var(--ch-text2);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+/* ── 分组卡片（竖列独立悬浮 ins 风） ── */
+.emoji-group-card {
+    margin-bottom: 14px;
+    overflow: hidden;
+    border-radius: var(--ch-radius-sm);
+    background: var(--ch-card);
+    border: 1.5px solid var(--ch-border);
+    box-shadow: var(--ch-shadow);
+}
+
+.emoji-group-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px 11px;
+    border-bottom: 1px solid var(--ch-border);
+    cursor: pointer;
+    /* ★ 合并折叠交互态 ★ */
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.emoji-group-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ch-text);
+    letter-spacing: -.1px;
+}
+
+.emoji-group-card-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.emoji-group-rename-btn,
+.emoji-group-del-btn,
+.emoji-group-add-url-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--ch-bg);
+    border: 1.5px solid var(--ch-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .12s, transform .12s;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+}
+
+.emoji-group-rename-btn:active,
+.emoji-group-del-btn:active,
+.emoji-group-add-url-btn:active {
+    background: #e4e4e9;
+    transform: scale(.9);
+}
+
+.emoji-group-rename-btn svg,
+.emoji-group-del-btn svg,
+.emoji-group-add-url-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--ch-text2);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.emoji-group-del-btn svg {
+    stroke: var(--ch-danger);
+}
+
+/* ── 表情网格 ── */
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* ★ 严格3列，每列等宽 ★ */
+    gap: 8px;
+    padding: 10px;
+    overflow: hidden;
+    /* ★ 禁止溢出分组框 ★ */
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.emoji-grid-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--ch-sub);
+    font-size: 12.5px;
+    padding: 18px 0 8px;
+    letter-spacing: .02em;
+}
+
+.emoji-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    overflow: hidden;
+    /* ★ 单格也不溢出 ★ */
+    min-width: 0;
+    /* ★ 防止 flex 子项撑宽 ★ */
+}
+
+.emoji-cell-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* ★ 强制正方形 ★ */
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--ch-border);
+    flex-shrink: 0;
+}
+
+.emoji-cell:active .emoji-cell-img-wrap {
+    transform: scale(.92);
+}
+
+.emoji-cell-img-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* ★ 统一填满，大小完全一致 ★ */
+    display: block;
+}
+
+.emoji-cell-del {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 59, 48, .85);
+    border: none;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .15s;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+}
+
+.emoji-cell:hover .emoji-cell-del,
+.emoji-cell:focus-within .emoji-cell-del {
+    opacity: 1;
+}
+
+/* 移动端长按显示删除按钮 — 始终显示 */
+@media (hover: none) {
+    .emoji-cell-del {
+        opacity: 1;
+    }
+}
+
+.emoji-cell-label {
+    font-size: 10px;
+    color: var(--ch-sub);
+    text-align: center;
+    line-height: 1.3;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 2px;
+}
+
+/* ══════════════════════════════════════════════
+   弹窗 — 通用 dialog mask
+   ══════════════════════════════════════════════ */
+.emoji-dialog-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 3200;
+    background: rgba(0, 0, 0, .36);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.emoji-dialog {
+    background: #fff;
+    border-radius: 22px 22px 0 0;
+    padding: 22px 18px 32px;
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: overlayIn .22s cubic-bezier(.32, .72, 0, 1);
+}
+
+.emoji-dialog-lg {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.emoji-dialog-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ch-text);
+    letter-spacing: -.2px;
+    text-align: center;
+}
+
+.emoji-dialog-hint {
+    font-size: 12px;
+    color: var(--ch-sub);
+    line-height: 1.6;
+    letter-spacing: .01em;
+}
+
+.emoji-dialog-hint-small {
+    font-size: 11px;
+    margin-top: -4px;
+}
+
+.emoji-dialog-input {
+    background: var(--ch-bg);
+    border: 1.5px solid var(--ch-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--ch-text);
+    outline: none;
+    font-family: inherit;
+    transition: border-color .15s, background .15s;
+}
+
+.emoji-dialog-input:focus {
+    border-color: var(--ch-text);
+    background: #fff;
+}
+
+.emoji-dialog-textarea {
+    background: var(--ch-bg);
+    border: 1.5px solid var(--ch-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--ch-text);
+    outline: none;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.65;
+    transition: border-color .15s, background .15s;
+}
+
+.emoji-dialog-textarea:focus {
+    border-color: var(--ch-text);
+    background: #fff;
+}
+
+.emoji-dialog-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.emoji-dialog-label {
+    font-size: 12.5px;
+    color: var(--ch-text2);
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: .01em;
+}
+
+.emoji-dialog-select {
+    flex: 1;
+    background: var(--ch-bg);
+    border: 1.5px solid var(--ch-border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: var(--ch-text);
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+}
+
+.emoji-dialog-status {
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 18px;
+    text-align: center;
+    letter-spacing: .02em;
+}
+
+.emoji-dialog-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.emoji-dialog-cancel {
+    flex: 1;
+    background: var(--ch-bg);
+    border: 1.5px solid var(--ch-border);
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ch-text2);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .13s;
+    letter-spacing: .01em;
+}
+
+.emoji-dialog-cancel:active {
+    background: #e4e4e9;
+}
+
+.emoji-dialog-confirm {
+    flex: 1;
+    background: var(--ch-text);
+    border: none;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity .13s;
+    letter-spacing: .01em;
+}
+
+.emoji-dialog-confirm:active {
+    opacity: .78;
+}
+
+/* ══════════════════════════════════════════════
+   Toast 提示
+   ══════════════════════════════════════════════ */
+.emoji-toast {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(28, 28, 30, .88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 20px;
+    white-space: nowrap;
+    z-index: 9999;
+    pointer-events: none;
+    letter-spacing: .02em;
+    transition: opacity .4s;
+}
+
+.emoji-toast-err {
+    background: rgba(255, 59, 48, .88);
+}
+
+/* ══════════════════════════════════════════════
+   对话页：表情选择器浮层
+   ══════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════
+   对话页：表情选择器浮层
+   ══════════════════════════════════════════════ */
+.emoji-picker-float {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-height: 340px;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid var(--ch-border);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -4px 32px rgba(0, 0, 0, .10);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 2800;
+    animation: emojiPickerIn .2s cubic-bezier(.32, .72, 0, 1);
+}
+
+@keyframes emojiPickerIn {
+    from {
+        transform: scale(.9) translateY(8px);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.emoji-picker-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--ch-sub);
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 20px;
+    letter-spacing: .02em;
+}
+
+/* 顶部分组Tab横排栏 */
+.ep-tabbar {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    flex-shrink: 0;
+    padding: 8px 10px 0;
+    gap: 4px;
+    border-bottom: 1px solid var(--ch-border);
+    scrollbar-width: none;
+    background: var(--ch-bg);
+}
+
+.ep-tabbar::-webkit-scrollbar {
+    display: none;
+}
+
+.ep-tab {
+    flex-shrink: 0;
+    padding: 5px 12px 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ch-sub);
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+    white-space: nowrap;
+    letter-spacing: .01em;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ep-tab.active {
+    color: var(--ch-text);
+    border-bottom-color: var(--ch-text);
+}
+
+.ep-tab:active {
+    background: #e8e8ed;
+}
+
+/* 全量滚动内容区（无上限，允许下滑） */
+.ep-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 8px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ch-border) transparent;
+}
+
+.ep-scroll-area::-webkit-scrollbar {
+    width: 3px;
+}
+
+.ep-scroll-area::-webkit-scrollbar-thumb {
+    background: var(--ch-border);
+    border-radius: 2px;
+}
+
+/* 分组锚点块 */
+.ep-group-anchor {
+    margin-bottom: 2px;
+}
+
+/* 分组名标签 */
+.ep-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ch-sub);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 6px 2px 4px;
+}
+
+.ep-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    background: var(--ch-border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .12s, opacity .12s;
+    -webkit-tap-highlight-color: transparent;
+    /* ★ 无边框，更干净 ★ */
+}
+
+.ep-cell:active {
+    transform: scale(.88);
+    opacity: .75;
+}
+
+.ep-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* ★ cover 而非 contain，大小完全一致 ★ */
+    display: block;
+}
+
+/* ── 对话页表情包图片气泡 ── */
+.conv-bubble-emoji {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.conv-emoji-img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+}
+
+/* ── 折叠预览条 ── */
+.emoji-preview-bar {
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px 10px;
+    overflow: hidden;
+}
+
+.emoji-preview-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--ch-border);
+    flex-shrink: 0;
+}
+
+.emoji-preview-more {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ch-sub);
+    white-space: nowrap;
+}
+
+/* ── 折叠箭头图标 ── */
+.emoji-collapse-icon svg {
+    stroke: var(--ch-sub);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

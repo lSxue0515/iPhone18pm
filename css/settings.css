@@ -1,0 +1,1057 @@
+/* ══════════════════════════════════════════════
+   Settings App — ins 纯线条浅灰风格 v3
+   ══════════════════════════════════════════════ */
+
+:root {
+    --s-bg: #f2f2f7;
+    --s-card: #ffffff;
+    --s-border: #e4e4e8;
+    --s-text: #1c1c1e;
+    --s-text2: #3a3a3c;
+    --s-sub: #8e8e93;
+    --s-line: #e4e4e8;
+    --s-accent: #3a3a3c;
+    /* 所有交互色统一深灰，ins无彩色 */
+    --s-accent2: #636366;
+    --s-danger: #ff3b30;
+    --s-success: #34c759;
+    --s-radius: 16px;
+    --s-radius-sm: 12px;
+    --s-radius-xs: 8px;
+    --s-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    --s-input-bg: #f2f2f7;
+}
+
+/* ══ 面板进出动画 ══ */
+@keyframes sPanelIn {
+    from {
+        transform: translateY(100%);
+        opacity: .7;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes sPanelOut {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+/* ══ 主面板 ══ */
+#settingsPanel {
+    position: absolute;
+    inset: 0;
+    background: var(--s-bg);
+    z-index: 800;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ══ 子页面 ══ */
+#settingsSubPanel {
+    position: absolute;
+    inset: 0;
+    background: var(--s-bg);
+    z-index: 810;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ══ 顶栏 ══ */
+.s-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px 12px;
+    background: var(--s-bg);
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--s-line);
+}
+
+.s-topbar-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--s-text);
+    letter-spacing: -.2px;
+}
+
+/* ── 返回 / 关闭按钮：纯线条风 ── */
+.s-topbar-back {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: 1.5px solid var(--s-border);
+    border-radius: 20px;
+    padding: 5px 12px 5px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--s-text2);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s, border-color .15s;
+    font-family: inherit;
+    line-height: 1;
+}
+
+.s-topbar-back:active {
+    background: var(--s-line);
+}
+
+.s-topbar-back svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--s-text2);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* 关闭按钮（主菜单右上角 ×）：小圆形 */
+.s-topbar-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--s-border);
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s;
+    flex-shrink: 0;
+}
+
+.s-topbar-close:active {
+    background: var(--s-line);
+}
+
+.s-topbar-close svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--s-text2);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+/* ══ 滚动区 ══ */
+.s-scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 14px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ══ 主菜单：每项单独悬浮卡片 ══ */
+.s-menu-card-single {
+    background: var(--s-card);
+    border-radius: var(--s-radius);
+    box-shadow: var(--s-shadow);
+    border: 1px solid var(--s-border);
+    overflow: hidden;
+}
+
+.s-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 15px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .12s;
+}
+
+.s-menu-item:active {
+    background: var(--s-input-bg);
+}
+
+/* ── 图标：纯线条圆形，无彩色背景 ── */
+.s-menu-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--s-border);
+    background: var(--s-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.s-menu-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--s-text2);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.s-menu-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.s-menu-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--s-text);
+    line-height: 1.3;
+}
+
+.s-menu-desc {
+    font-size: 11.5px;
+    color: var(--s-sub);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.s-menu-arrow {
+    color: var(--s-sub);
+    font-size: 17px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* ══ 子页表单块 ══ */
+.s-section {
+    background: var(--s-card);
+    border-radius: var(--s-radius);
+    box-shadow: var(--s-shadow);
+    border: 1px solid var(--s-border);
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.s-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--s-sub);
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+/* ── label ── */
+.s-label {
+    font-size: 12.5px;
+    color: var(--s-sub);
+    margin-bottom: 4px;
+    display: block;
+    font-weight: 500;
+}
+
+/* ── 输入框：细线框 ── */
+.s-input {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid var(--s-border);
+    border-radius: var(--s-radius-xs);
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: var(--s-text);
+    outline: none;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: border-color .15s;
+    -webkit-appearance: none;
+}
+
+.s-input:focus {
+    border-color: var(--s-accent2);
+}
+
+.s-input::placeholder {
+    color: #c0c0c5;
+}
+
+/* ── select ── */
+.s-select {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid var(--s-border);
+    border-radius: var(--s-radius-xs);
+    padding: 10px 32px 10px 12px;
+    font-size: 13.5px;
+    color: var(--s-text);
+    outline: none;
+    box-sizing: border-box;
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%238e8e93' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+    transition: border-color .15s;
+}
+
+.s-select:focus {
+    border-color: var(--s-accent2);
+}
+
+/* ── range 滑块 ── */
+.s-range-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.s-range-wrap .s-range-val {
+    min-width: 36px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--s-text2);
+    background: var(--s-input-bg);
+    border: 1px solid var(--s-border);
+    border-radius: 6px;
+    padding: 3px 5px;
+}
+
+.s-range {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--s-border);
+    outline: none;
+    cursor: pointer;
+}
+
+.s-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--s-card);
+    border: 2px solid var(--s-accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    cursor: pointer;
+}
+
+.s-range-desc {
+    font-size: 11px;
+    color: var(--s-sub);
+    text-align: center;
+    margin-top: 1px;
+}
+
+/* ══ 按钮：全部线条风 ══ */
+.s-btn {
+    width: 100%;
+    padding: 11px;
+    border-radius: var(--s-radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity .15s, background .12s;
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+
+.s-btn:active {
+    opacity: .75;
+}
+
+/* 主按钮：白底深灰描边 */
+.s-btn-primary {
+    background: var(--s-card);
+    border: 1.5px solid var(--s-accent);
+    color: var(--s-text);
+}
+
+.s-btn-primary:active {
+    background: var(--s-input-bg);
+}
+
+/* 次按钮：浅灰底灰描边 */
+.s-btn-outline {
+    background: var(--s-input-bg);
+    border: 1.5px solid var(--s-border);
+    color: var(--s-text2);
+}
+
+.s-btn-outline:active {
+    background: #e8e8ed;
+}
+
+/* 成功：白底绿描边 */
+.s-btn-success {
+    background: var(--s-card);
+    border: 1.5px solid #c8e6c9;
+    color: #2e7d32;
+}
+
+.s-btn-success:active {
+    background: #f1f8e9;
+}
+
+/* 危险：白底红描边 */
+.s-btn-danger {
+    background: var(--s-card);
+    border: 1.5px solid #ffcdd2;
+    color: var(--s-danger);
+}
+
+.s-btn-danger:active {
+    background: #fff5f5;
+}
+
+/* ── 状态提示 ── */
+.s-test-result {
+    font-size: 12.5px;
+    border-radius: var(--s-radius-xs);
+    padding: 9px 12px;
+    display: none;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.s-test-result.ok {
+    display: block;
+    border-color: #c8e6c9;
+    background: #f1f8e9;
+    color: #2e7d32;
+}
+
+.s-test-result.err {
+    display: block;
+    border-color: #ffcdd2;
+    background: #fff5f5;
+    color: var(--s-danger);
+}
+
+.s-test-result.loading {
+    display: block;
+    border-color: var(--s-border);
+    background: var(--s-input-bg);
+    color: var(--s-sub);
+}
+
+/* ── 预设列表 ── */
+.s-preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.s-preset-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--s-input-bg);
+    border: 1.5px solid var(--s-border);
+    border-radius: var(--s-radius-xs);
+    padding: 9px 12px;
+    cursor: pointer;
+    transition: border-color .12s, background .12s;
+}
+
+.s-preset-item.active {
+    border-color: var(--s-accent);
+    background: var(--s-card);
+}
+
+.s-preset-item:active {
+    background: #e8e8ed;
+}
+
+.s-preset-name {
+    flex: 1;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--s-text);
+}
+
+.s-preset-model {
+    font-size: 11.5px;
+    color: var(--s-sub);
+}
+
+.s-preset-del {
+    background: none;
+    border: 1px solid var(--s-border);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--s-sub);
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    transition: border-color .12s, color .12s;
+}
+
+.s-preset-del:active {
+    border-color: var(--s-danger);
+    color: var(--s-danger);
+}
+
+.s-preset-empty {
+    font-size: 12.5px;
+    color: var(--s-sub);
+    text-align: center;
+    padding: 10px 0;
+}
+
+/* ── 行内按钮组 ── */
+.s-row {
+    display: flex;
+    gap: 8px;
+}
+
+.s-row .s-btn {
+    flex: 1;
+}
+
+/* ── 占位页 ── */
+.s-placeholder-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--s-sub);
+    padding-bottom: 40px;
+}
+
+.s-placeholder-page svg {
+    width: 44px;
+    height: 44px;
+    stroke: var(--s-sub);
+    fill: none;
+    stroke-width: 1.3;
+    opacity: .4;
+}
+
+.s-placeholder-page p {
+    font-size: 13px;
+}
+
+/* ══════════════════════════════════════════════
+   壁纸设置页 专属样式
+   ══════════════════════════════════════════════ */
+
+/* ── 预览容器 ── */
+.wp-preview-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.wp-preview {
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 9 / 18;
+    /* 手机屏幕比例 */
+    border-radius: 16px;
+    border: 1.5px solid var(--s-border);
+    overflow: hidden;
+    background: var(--s-input-bg);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 预览图：铺满，保留原比例 cover */
+.wp-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* ★ 绝对禁止 image-rendering 降质 */
+    image-rendering: auto;
+}
+
+/* 暂无壁纸占位 */
+.wp-preview-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--s-sub);
+}
+
+.wp-preview-empty svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--s-sub);
+    fill: none;
+    stroke-width: 1.4;
+    opacity: .45;
+}
+
+.wp-preview-empty span {
+    font-size: 12px;
+}
+
+/* ── 按钮内图标 ── */
+.s-btn-icon {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+    margin-right: 5px;
+    margin-top: -2px;
+    display: inline-block;
+}
+
+/* ── 提示条 ── */
+.wp-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--s-sub);
+    line-height: 1.5;
+    padding: 8px 10px;
+    background: var(--s-input-bg);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius-xs);
+}
+
+.wp-tip svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--s-sub);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ══════════════════════════════════════════════
+   应用图标设置页 专属样式
+   ══════════════════════════════════════════════ */
+
+/* ── 列表项 ── */
+.ai-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ai-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--s-card);
+    border-radius: var(--s-radius-sm);
+    border: 1px solid var(--s-border);
+    position: relative;
+    overflow: visible;
+}
+
+/* ── 图标预览框 ── */
+.ai-preview {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1.5px solid var(--s-border);
+    background: var(--s-input-bg);
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 已自定义的图片 */
+.ai-prev-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    image-rendering: auto;
+    /* ★ 禁止降质 */
+    border-radius: 10px;
+}
+
+/* 默认占位 SVG */
+.ai-prev-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.ai-prev-default svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--s-sub);
+    fill: none;
+    stroke-width: 1.4;
+    opacity: .45;
+}
+
+/* ── APP 名称 ── */
+.ai-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ai-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--s-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ai-id {
+    font-size: 11px;
+    color: var(--s-sub);
+    margin-top: 2px;
+}
+
+/* ── 操作按钮组 ── */
+.ai-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.ai-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1.5px solid var(--s-border);
+    background: var(--s-input-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.ai-btn:active {
+    background: var(--s-border);
+}
+
+.ai-btn svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--s-text2);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 更换按钮：深色 */
+.ai-btn-change {
+    background: var(--s-accent);
+    border-color: var(--s-accent);
+}
+
+.ai-btn-change svg {
+    stroke: #fff;
+}
+
+.ai-btn-change:active {
+    background: var(--s-accent2);
+}
+
+/* 恢复按钮：危险色 */
+.ai-btn-reset {
+    border-color: var(--s-danger);
+}
+
+.ai-btn-reset svg {
+    stroke: var(--s-danger);
+}
+
+.ai-btn-reset:active {
+    background: rgba(255, 59, 48, 0.08);
+}
+
+/* ── 提示条 ── */
+.ai-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--s-sub);
+    line-height: 1.5;
+    padding: 8px 10px;
+    background: var(--s-input-bg);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius-xs);
+    margin-bottom: 10px;
+}
+
+.ai-tip svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--s-sub);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ══════════════════════════════════════════════
+   字体设置页 专属样式
+   ══════════════════════════════════════════════ */
+.ft-preview-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ft-preview-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 12px 8px;
+    background: var(--s-input-bg);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius-xs);
+}
+
+.ft-preview-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.ft-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--s-card);
+    border: 1.5px solid var(--s-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ft-icon-box svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--s-text2);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ft-preview-name {
+    font-size: 11px;
+    color: #141826;
+    text-align: center;
+    transition: font-family 0.3s, color 0.3s;
+}
+
+.ft-preview-sample {
+    padding: 10px 14px;
+    background: var(--s-input-bg);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius-xs);
+    font-size: 15px;
+    color: #141826;
+    text-align: center;
+    letter-spacing: .03em;
+    transition: font-family 0.3s, color 0.3s;
+}
+
+/* 颜色选择行 */
+.ft-color-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ft-color-picker {
+    width: 40px;
+    height: 36px;
+    border: 1.5px solid var(--s-border);
+    border-radius: var(--s-radius-xs);
+    padding: 2px;
+    background: var(--s-card);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ft-color-hex {
+    flex: 1;
+}
+
+.ft-color-apply-btn {
+    flex-shrink: 0;
+    width: auto;
+    padding: 10px 16px;
+}
+
+/* 预设颜色格 */
+.ft-color-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.ft-preset-color {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--s-border);
+    cursor: pointer;
+    transition: transform .12s, border-color .12s;
+    flex-shrink: 0;
+}
+
+.ft-preset-color:active {
+    transform: scale(.88);
+    border-color: var(--s-accent);
+}
+
+/* ══════════════════════════════════════════════
+   铃声设置页 专属样式
+   ══════════════════════════════════════════════ */
+.rt-tip {
+    margin-bottom: 4px;
+}
+
+.rt-item {
+    gap: 10px;
+}
+
+.rt-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rt-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--s-border);
+    background: var(--s-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rt-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--s-text2);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rt-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rt-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--s-text);
+}
+
+.rt-file-name {
+    font-size: 11.5px;
+    color: var(--s-sub);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rt-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.rt-actions .s-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ══════════════════════════════════════════════
+   数据管理页 专属样式
+   ══════════════════════════════════════════════ */
+.dm-desc {
+    font-size: 12.5px;
+    color: var(--s-sub);
+    line-height: 1.6;
+}
+
+.dm-danger-section {
+    border-color: #ffcdd2;
+}
+
+.dm-danger-desc {
+    color: #c62828;
+}
+
+.dm-confirm-wrap {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: var(--s-radius-xs);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.dm-confirm-msg {
+    font-size: 13px;
+    color: var(--s-danger);
+    font-weight: 600;
+    text-align: center;
+}
